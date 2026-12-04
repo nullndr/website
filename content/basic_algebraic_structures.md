@@ -247,12 +247,16 @@ An **integral domain** is a commutative ring $(R, +, \cdot)$ without zero diviso
 
 ## Division rings
 
-A **division ring** is a unitary ring $(R, +, \cdot)$ such that every non-zero element in $R$ have an inverse under the $\cdot$ operation, meaning that $(R - \\{0\\}, \cdot, 1)$ is a group.
+A **division ring** (also called **skew field**) is a unitary ring $(R, +, \cdot)$ such that every non-zero element in $R$ has an inverse under the $\cdot$ operation, meaning that $(R - \lbrace 0 \rbrace, \cdot, 1)$ is a group.
 
-> The commutative property is not required, if it is present, then the structure becomes a [field](#fields).
+> The commutative property for the moltiplication operation is not required, if it is present, then the structure becomes a [field](#fields).
+
+The most famous example of non-commutative division ring is the Hamilton's ring of quaternions $\mathbb{H}$ where every $h \in \mathbb{H} \ne 0$ has a multiplicative inverse $h^{-1}$, but the commutative property does not hold, indeed $ij = -ji$.
 
 ---
 
 ## Fields
 
-A **field** is a commutative unitary ring $(R, +, \cdot)$ such that every non-zero element in $R$ have an inverse under the $\cdot$ operation, meaning that $(R - \\{0\\}, \cdot, 1)$ is an abelian group.
+A **field** is a commutative unitary ring $(R, +, \cdot)$ such that every non-zero element in $R$ has an inverse under the $\cdot$ operation, meaning that $(R - \lbrace 0 \rbrace, \cdot, 1)$ is an abelian group.
+
+Examples of fields are $\mathbb{Q}$, $\mathbb{R}$, $\mathbb{C}$ and $\mathbb{Z}/{p\mathbb{Z}}$.

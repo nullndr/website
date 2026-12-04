@@ -37,7 +37,7 @@ Two special sets are defined: the **empty set** and the **universe set**.
 
 ### Empty set
 
-The empty set, denoted with $\{\}$ or with the $\varnothing$ symbol, is a special set that has no element.
+The empty set, denoted with $\lbrace\rbrace$ or with the $\varnothing$ symbol, is a special set that has no element.
 
 ### Universe set
 
@@ -55,11 +55,11 @@ Sets are typically denoted by an italic capital letter, like $A$, $B$, $C$ etc.
 
 To list the elements of a given set the enumeration notation is used. This lists the elements of a set between curly braces. For example, to represent the set $A$ of all natural numbers less than 8 we write the following:
 
-$$ A = \{ 1, 2, 3, 4, 5, 6, 7 \} $$
-We can also use a different notation called set-builder notation, specifying that a set is a set of elements that satisfies some logical formula. More specifically, if $P(x)$ is a logical formula depending on the variable $x$, then $\{x\,|\,P(x)\}$ denotes the set of all $x$ for which $P(x)$ is true, with the example above we have:
+$$ A = \lbrace 1, 2, 3, 4, 5, 6, 7 \rbrace $$
+We can also use a different notation called set-builder notation, specifying that a set is a set of elements that satisfies some logical formula. More specifically, if $P(x)$ is a logical formula depending on the variable $x$, then $\lbrace x\,|\,P(x)\rbrace$ denotes the set of all $x$ for which $P(x)$ is true, with the example above we have:
 
 $$
-A = \{ x\,|\,x < 8 \}
+A = \lbrace x\,|\,x < 8 \rbrace
 $$
 In this notation, the vertical bar $|$ is read as "such that", and the whole formula can be read as $A$ is the set of all $x$ such that $x$ are less than 8.
 
@@ -85,8 +85,8 @@ If two sets $A$ and $B$ contain the same elements we define them as **equal**, d
 
 $$
 \begin{aligned}
-A &= \{ 1, 2 \} \\\\
-B &= \{ 2, 1 \} \\\\
+A &= \lbrace 1, 2 \rbrace \\\\
+B &= \lbrace 2, 1 \rbrace \\\\
 A &= B
 \end{aligned}
 $$
@@ -99,7 +99,7 @@ The cardinality of a given set $A$ is the number of elements inside the set itse
 
 $$
 \begin{aligned}
-A &= \{ \text{blue}, \text{red}, \text{green}, \text{yellow} \} \\\\
+A &= \lbrace \text{blue}, \text{red}, \text{green}, \text{yellow} \rbrace \\\\
 \mid A \mid &= 4
 \end{aligned}
 $$
@@ -122,8 +122,8 @@ Between two sets there may exist a relation called **set inclusion**: if all ele
 
 $$
 \begin{aligned}
-A &= \{ 2, 3, 4 \} \\\\
-B &= \{ 1, 2, 3, 4, 5 \} \\\\
+A &= \lbrace 2, 3, 4 \rbrace \\\\
+B &= \lbrace 1, 2, 3, 4, 5 \rbrace \\\\
 A &\subseteq B
 \end{aligned}
 $$
@@ -132,8 +132,8 @@ When $A$ is a subset of $B$, we can define $B$ as a super set of $A$, denoted wi
 
 $$
 \begin{aligned}
-A &= \{ 2, 3, 4 \} \\\\
-B &= \{ 1, 2, 3, 4, 5 \} \\\\
+A &= \lbrace 2, 3, 4 \rbrace \\\\
+B &= \lbrace 1, 2, 3, 4, 5 \rbrace \\\\
 B &\supseteq A
 \end{aligned}
 $$
@@ -148,8 +148,8 @@ We denote the fact that a set $A$ is a proper subset of $B$ with the symbol $\su
 
 $$
 \begin{aligned}
-A &= \{ 2, 3, 4 \} \\\\
-B &= \{ 1, 2, 3, 4, 5 \} \\\\
+A &= \lbrace 2, 3, 4 \rbrace \\\\
+B &= \lbrace 1, 2, 3, 4, 5 \rbrace \\\\
 A &\subset B
 \end{aligned}
 $$
@@ -158,8 +158,8 @@ Likewise we denote a set $B$ being a proper super set of $A$ with the symbol $\s
 
 $$
 \begin{aligned}
-A &= \{ 2, 3, 4 \} \\\\
-B &= \{ 1, 2, 3, 4, 5 \} \\\\
+A &= \lbrace 2, 3, 4 \rbrace \\\\
+B &= \lbrace 1, 2, 3, 4, 5 \rbrace \\\\
 B &\supset A
 \end{aligned}
 $$
@@ -174,8 +174,8 @@ Given a set $A$, there exists a set called *power set* that contains as elements
 
 $$
 \begin{aligned}
-A = \{1, 2, 3\} \\
-\mathcal{P}(A) = \{\emptyset, \{1\}, \{2\}, \{3\}, \{1,2\}, \{1,3\}, \{2,3\}, A\}
+A &= \lbrace1, 2, 3\rbrace \\
+\mathcal{P}(A) &= \lbrace\emptyset, \lbrace1\rbrace, \lbrace2\rbrace, \lbrace3\rbrace, \lbrace1,2\rbrace, \lbrace1,3\rbrace, \lbrace2,3\rbrace, A\rbrace
 \end{aligned}
 $$
 
@@ -185,7 +185,26 @@ The cardinality of the power set, denoted as $|\mathcal{P}(A)|$ is always $2^{|A
 
 ## Partitions
 
-A *partition* of a set $A$ is a set of non-empty subsets of $A$ such that every element $a$ of $A$ belongs to exactly one of these subset (the subsets are non-empty mutually disjoint sets).
+A *partition* of a set $A$ is a set of non-empty subsets of $A$, called **blocks**, such that every element $a \in A$ belongs to exactly one block (the blocks are non-empty mutually disjoint sets).
+
+Equivalently, a collection $\mathcal{P}$ of subsets of $A$
+is a partition of $A$ if:
+
+- $B \neq \varnothing$ for every $B \in \mathcal{P}$;
+- $B \cap C = \varnothing$ for every $B, C \in \mathcal{P}$
+  with $B \neq C$;
+- $\bigcup_{B \in \mathcal{P}} B = A$.
+
+Although there is no universal notation for a partition of a set $A$, we will denote it by $\pi(A)$, for example:
+
+$$
+\begin{aligned}
+A &= \lbrace 1, 2, 3 \rbrace \\
+\pi(A) &= \lbrace \lbrace 1, 2 \rbrace, \lbrace 3 \rbrace \rbrace
+\end{aligned}
+$$
+
+> Note that a partition of $A$ is not necessarily unique, and therefore $\pi(A)$ denotes a particular partition of $A$, rather than the collection of all its possible partitions.
 
 ---
 
@@ -201,9 +220,9 @@ It's denotated with the $\cup$ symbol.
 
 $$
 \begin{aligned}
-A &= \{ 2, 4, 6 \} \\\\
-B &= \{ 2, 3, 5 \} \\\\
-A \cup B &= \{ 2, 3, 4, 5, 6 \}
+A &= \lbrace 2, 4, 6 \rbrace \\\\
+B &= \lbrace 2, 3, 5 \rbrace \\\\
+A \cup B &= \lbrace 2, 3, 4, 5, 6 \rbrace
 \end{aligned}
 $$
 
@@ -233,9 +252,9 @@ It's denotated with the $\cap$ symbol.
 
 $$
 \begin{aligned}
-A &= \{ 2, 4, 6 \} \\\\
-B &= \{ 2, 3, 5 \} \\\\
-A \cap B &= \{ 2 \}
+A &= \lbrace 2, 4, 6 \rbrace \\\\
+B &= \lbrace 2, 3, 5 \rbrace \\\\
+A \cap B &= \lbrace 2 \rbrace
 \end{aligned}
 $$
 
@@ -264,13 +283,13 @@ $$
 
 The set difference of two sets $A$ and $B$ is a set that contains all elements of $A$ that are not inside $B$.
 
-It's denotated with the $−$ symbol and is formally defined as $A − B = \{ x ∣ x \in A \text{\,and\,} x \notin B \}$
+It's denotated with the $−$ symbol and is formally defined as $A − B = \lbrace x ∣ x \in A \text{\,and\,} x \notin B \rbrace$
 
 $$
 \begin{aligned}
-A &= \{ 2, 4, 6 \} \\\\
-B &= \{ 2, 3, 5 \} \\\\
-A - B &= \{ 4, 6 \}
+A &= \lbrace 2, 4, 6 \rbrace \\\\
+B &= \lbrace 2, 3, 5 \rbrace \\\\
+A - B &= \lbrace 4, 6 \rbrace
 \end{aligned}
 $$
 
@@ -278,8 +297,8 @@ The set difference is not commutative, indeed
 
 $$
 \begin{aligned}
-A - B &= \{ 4, 6 \} \\\\
-B - A &= \{ 3, 5 \}
+A - B &= \lbrace 4, 6 \rbrace \\\\
+B - A &= \lbrace 3, 5 \rbrace
 \end{aligned}
 $$
 
@@ -307,9 +326,9 @@ It's defined as the union of the set difference $A − B$ with the set differenc
 
 $$
 \begin{aligned}
-A &= \{ 1, 2, 5, 6 \} \\\\
-B &= \{ 2, 3, 4, 7 \} \\\\
-(A − B) \cup (B − A) &= \{ 1, 3, 4, 5, 6, 7 \}
+A &= \lbrace 1, 2, 5, 6 \rbrace \\\\
+B &= \lbrace 2, 3, 4, 7 \rbrace \\\\
+(A − B) \cup (B − A) &= \lbrace 1, 3, 4, 5, 6, 7 \rbrace
 \end{aligned}
 $$
 
@@ -319,8 +338,8 @@ The symmetric difference is both commutative and associative
 
 $$
 \begin{aligned}
-A &= \{ 1, 2, 5, 6 \} \\\\
-B &= \{ 2, 3, 4, 7 \} \\\\
+A &= \lbrace 1, 2, 5, 6 \rbrace \\\\
+B &= \lbrace 2, 3, 4, 7 \rbrace \\\\
 A \vartriangle B &= B \vartriangle A \\\\
 (A \vartriangle B) \vartriangle C &= A \vartriangle (B \vartriangle C)
 \end{aligned}
@@ -342,13 +361,13 @@ $$
 
 The cartesian product of two sets $A$ and $B$, denoted by $A \times B$, is a set of ordered pairs $(a,b)$ where $a$ is an element of $A$, and $b$ is an element of $B$.
 
-Formally it is defined as $A \times B = \{ (a,b) ∣ a \in A, b \in B \}$.
+Formally it is defined as $A \times B = \lbrace (a,b) ∣ a \in A, b \in B \rbrace$.
 
 $$
 \begin{aligned}
-A &= \{ 1, 2 \} \\\\
-B &= \{ 3, 4 \} \\\\
-A \times B &= \{ (1,3), (1,4), (2,3), (2,4) \}
+A &= \lbrace 1, 2 \rbrace \\\\
+B &= \lbrace 3, 4 \rbrace \\\\
+A \times B &= \lbrace (1,3), (1,4), (2,3), (2,4) \rbrace
 \end{aligned}
 $$
 
@@ -356,10 +375,10 @@ The cartesian product is not commutative, because $A \times B$ is not the same a
 
 $$
 \begin{aligned}
-A &= \{ 1, 2 \} \\\\
-B &= \{ 3, 4 \} \\\\
-A \times B &= \{ (1,3), (1,4), (2,3), (2,4) \} \\\\
-B \times A &= \{ (3,1), (3,2), (4,1), (4,2) \}
+A &= \lbrace 1, 2 \rbrace \\\\
+B &= \lbrace 3, 4 \rbrace \\\\
+A \times B &= \lbrace (1,3), (1,4), (2,3), (2,4) \rbrace \\\\
+B \times A &= \lbrace (3,1), (3,2), (4,1), (4,2) \rbrace
 \end{aligned}
 $$
 
@@ -377,13 +396,13 @@ $$
 
 The complement of a set $A$, denoted by $A^\complement$ is the set difference of the universal set $U$ with $A$.
 
-It is formally defined as $A^\complement = \{ x ∣ x \in U \land x \not\in A \}$
+It is formally defined as $A^\complement = \lbrace x ∣ x \in U \land x \not\in A \rbrace$
 
 $$
 \begin{aligned}
-U &= \{ 1, 2, 3, 4, 5, 6, 7, 8, 9 \} \\\\
-A &= \{ 1, 3, 5, 7, 9 \} \\\\
-A^\complement = U − A &= \{ 2, 4, 6, 8 \}
+U &= \lbrace 1, 2, 3, 4, 5, 6, 7, 8, 9 \rbrace \\\\
+A &= \lbrace 1, 3, 5, 7, 9 \rbrace \\\\
+A^\complement = U − A &= \lbrace 2, 4, 6, 8 \rbrace
 \end{aligned}
 $$
 
