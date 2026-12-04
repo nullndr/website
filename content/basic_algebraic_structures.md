@@ -80,7 +80,7 @@ Let $a \in S$, we define the **positive powers** of an element $a$ in the follow
 $$
 a^{n} =
 \begin{cases}
-a^1 = a \\
+a^1 = a \cr
 a^{n+1} = a^na
 \end{cases}
 $$
@@ -98,7 +98,7 @@ With the addition notation $+$ the powers are called *multiplies*, defined as
 $$
 a^{n} =
 \begin{cases}
-a^1 = a \\
+a^1 = a \cr
 a^{n+1} = a^n + a
 \end{cases}
 $$
