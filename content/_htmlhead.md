@@ -6,4 +6,4 @@
 <script>
   window.plausible = window.plausible || function(){(window.plausible.q = window.plausible.q || []).push(arguments)}
 </script>
-<a style="display: none;" rel="me" href="https://mastodon.uno/@nullndr">Mastodon</a>
+<link rel="me" href="https://mastodon.uno/@nullndr"/>
